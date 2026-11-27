@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Presentasi langkah demi langkah untuk membangun proyek JavaScript web modern.">
+    <title>Belajar Membuat Proyek — JavaScript</title>
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="presentasi-siswa.css">
+    <script src="presentasi-siswa.js" defer></script>
+  </head>
+  <body>
+    <nav class="course-nav"><a href="index.html">← Peta proyek</a><a href="materi.html">Materi siswa</a></nav>
+    <header class="presentation-hero">
+      <p class="eyebrow">KELAS FRONT-END · JAVASCRIPT</p>
+      <h1>Mari bangun <span>website interaktif</span></h1>
+      <p>Kita mulai dari tampilan yang sudah ada, lalu menambahkan perilaku JavaScript langkah demi langkah.</p>
+      <p class="presentation-note">Kamu sudah mengenal dasar coding dari Python. Sekarang kita pakai lagi untuk membuat website merespons pengguna.</p>
+    </header>
+    <main class="presentation">
+      <section class="project-map">
+        <p class="eyebrow">PETA BELAJAR</p>
+        <h2>Pilih proyek hari ini</h2>
+        <p>Pilih hari untuk melihat urutan pembuatannya. Setiap langkah menambahkan satu bagian sampai proyek berfungsi.</p>
+        <div class="day-picker" aria-label="Pilih hari pembelajaran">
+          <button class="day-button" type="button" data-day="0" aria-pressed="true">01</button><button class="day-button" type="button" data-day="1" aria-pressed="false">02</button>
+          <button class="day-button" type="button" data-day="2" aria-pressed="false">03</button><button class="day-button" type="button" data-day="3" aria-pressed="false">04</button>
+          <button class="day-button" type="button" data-day="4" aria-pressed="false">05</button><button class="day-button" type="button" data-day="5" aria-pressed="false">06</button>
+          <button class="day-button" type="button" data-day="6" aria-pressed="false">07</button><button class="day-button" type="button" data-day="7" aria-pressed="false">08</button>
+          <button class="day-button" type="button" data-day="8" aria-pressed="false">09</button><button class="day-button" type="button" data-day="9" aria-pressed="false">10</button>
+          <button class="day-button" type="button" data-day="10" aria-pressed="false">11</button><button class="day-button" type="button" data-day="11" aria-pressed="false">12</button>
+          <button class="day-button" type="button" data-day="12" aria-pressed="false">13</button><button class="day-button" type="button" data-day="13" aria-pressed="false">14</button>
+          <button class="day-button" type="button" data-day="14" aria-pressed="false">15</button><button class="day-button" type="button" data-day="15" aria-pressed="false">16</button>
+        </div>
+      </section>
+
+      <section class="slide-shell" aria-label="Materi langkah demi langkah">
+        <div class="slide-toolbar">
+          <p id="slide-progress" class="slide-progress" aria-live="polite">Hari 1 dari 16</p>
+          <button id="fullscreen" class="quiet-button" type="button">Layar penuh</button>
+        </div>
+
+        <article class="lesson-slide" data-slide="0" aria-labelledby="title-01">
+          <header class="slide-heading"><p class="eyebrow">HARI 1 · DASAR JAVASCRIPT DALAM INTERAKSI</p><h2 id="title-01">Kalkulator Diskon</h2><p>Masukkan harga dan diskon. Kita hitung harga akhir dengan JavaScript.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Siapkan tempat input dan hasil</h3><p>HTML menyediakan kolom harga, diskon, dan tombol. JavaScript akan membaca dan memperbarui elemen-elemen ini.</p><pre><code>&lt;input id="price" type="number" value="150000"&gt;
+&lt;input id="discount" type="number" value="20"&gt;
+&lt;button id="calculate"&gt;Hitung harga&lt;/button&gt;
+&lt;p id="result"&gt;&lt;/p&gt;</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Pilih elemen yang diperlukan</h3><p>Setiap ID sebaiknya unik dalam satu halaman. <code>getElementById</code> mengambil satu elemen berdasarkan ID. Kalau class atau tag yang sama dipakai berulang, gunakan <code>getElementsByClassName</code> atau <code>getElementsByTagName</code> untuk mendapatkan kumpulan elemen (<code>HTMLCollection</code>) yang bisa diulang dengan loop.</p><pre><code>const priceInput = document.getElementById("price");
+const discountInput = document.getElementById("discount");
+const result = document.getElementById("result");</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Buat rumus dan hubungkan tombol</h3><p>Nilai input berbentuk teks, jadi ubah ke angka. Setelah tombol ditekan, jalankan perhitungan lalu tampilkan hasil.</p><pre><code>function calculatePrice(price, discount) {
+  return price - (price * discount / 100);
+}
+
+document.getElementById("calculate").addEventListener("click", () =&gt; {
+  const price = Number(priceInput.value);
+  const discount = Number(discountInput.value);
+  result.textContent = calculatePrice(price, discount);
+});</code></pre><p class="step-result"><b>Yang perlu terlihat:</b> harga berubah ketika tombol ditekan.</p></div>
+          <div class="slide-finish"><p><b>Coba sendiri:</b> tambahkan validasi agar diskon hanya 0–100% dan tampilkan harga dalam Rupiah.</p><a class="lesson-action" href="hari-01/index.html">Coba hasil contoh ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="1" aria-labelledby="title-02" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 2 · KONDISI CHECKOUT</p><h2 id="title-02">Promo dan Ongkir</h2><p>Kita terjemahkan aturan promo menjadi kondisi yang dapat diuji.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Tulis aturan dengan kata-kata</h3><p>Sebelum menulis kode, tentukan aturan: promo JELAJAH10 berlaku jika subtotal minimal Rp100.000. Ongkir gratis mulai Rp150.000.</p><pre><code>Jika kode cocok DAN subtotal ≥ 100000:
+  diskon = 10% dari subtotal
+Jika subtotal ≥ 150000:
+  ongkir = 0
+Selain itu:
+  ongkir = 12000</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Pisahkan aturan menjadi fungsi</h3><p>Fungsi promo dan ongkir punya tugas masing-masing. Kondisi bernilai benar/salah seperti ekspresi yang sudah kamu kenal.</p><pre><code>function getDiscount(subtotal, code) {
+  if (code === "JELAJAH10" &amp;&amp; subtotal &gt;= 100000) {
+    return subtotal * 0.1;
+  }
+  return 0;
+}</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Hitung dan tunjukkan ringkasan</h3><p>Baca input saat tombol checkout ditekan, hitung setiap bagian, lalu tampilkan pesan promo dan total akhir.</p><pre><code>const discount = getDiscount(subtotal, code);
+const shipping = subtotal &gt;= 150000 ? 0 : 12000;
+const total = subtotal - discount + shipping;</code></pre><p class="step-result"><b>Uji batas:</b> subtotal Rp99.999, Rp100.000, dan Rp150.000.</p></div>
+          <div class="slide-finish"><p><b>Coba sendiri:</b> buat kode promo kedua dengan batas subtotal yang berbeda.</p><a class="lesson-action" href="hari-02/index.html">Coba hasil contoh ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="2" aria-labelledby="title-03" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 3 · DATA DAN DOM</p><h2 id="title-03">Katalog Dinamis</h2><p>Produk disimpan sebagai data. Satu pola kode membuat semua kartu produk.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Buat data produk</h3><p>Array menampung banyak produk; setiap object mengelompokkan informasi satu produk.</p><pre><code>const products = [
+  { name: "Buku Lapangan", price: 45000, inStock: true },
+  { name: "Teropong Mini", price: 125000, inStock: false },
+];</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Pilih wadah kartu</h3><p>Siapkan elemen di HTML, lalu ambil dengan selector.</p><pre><code>&lt;section id="catalog"&gt;&lt;/section&gt;
+
+          const catalog = document.getElementById("catalog");</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Ulangi data dan buat kartu</h3><p>Setiap putaran loop membaca satu produk dan membuat elemen DOM. Teks data dimasukkan sebagai teks, bukan HTML.</p><pre><code>for (const product of products) {
+  const card = document.createElement("article");
+  const title = document.createElement("h2");
+  title.textContent = product.name;
+  card.append(title);
+  catalog.append(card);
+}</code></pre><p class="step-result"><b>Yang perlu terlihat:</b> menambah object menambah kartu tanpa menyalin markup.</p></div>
+          <div class="slide-finish"><p><b>Coba sendiri:</b> tampilkan harga, kategori, dan status stok pada kartu.</p><a class="lesson-action" href="hari-03/index.html">Coba hasil contoh ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="3" aria-labelledby="title-04" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 4 · NAVIGASI RESPONSIF</p><h2 id="title-04">Navigasi Mobile</h2><p>Kita buat tombol menu yang mengubah state buka/tutup dengan benar.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Gunakan tombol dan tautan sesuai fungsinya</h3><p>Tombol membuka menu; tautan membawa pengguna ke bagian halaman.</p><pre><code>&lt;button id="menu-toggle"
+  aria-expanded="false"
+  aria-controls="menu-links"&gt;Buka menu&lt;/button&gt;
+&lt;div id="menu-links"&gt;
+  &lt;a href="#kegiatan"&gt;Kegiatan&lt;/a&gt;
+&lt;/div&gt;</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Buat satu fungsi untuk mengubah state</h3><p>Fungsi ini menyelaraskan tampilan, label tombol, dan informasi untuk teknologi bantu.</p><pre><code>function setMenuOpen(isOpen) {
+  menu.classList.toggle("is-open", isOpen);
+  toggle.setAttribute("aria-expanded", String(isOpen));
+  toggle.textContent = isOpen ? "Tutup menu" : "Buka menu";
+}</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Hubungkan klik dan tombol Escape</h3><pre><code>toggle.addEventListener("click", () =&gt; {
+  setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+});
+document.addEventListener("keydown", (event) =&gt; {
+  if (event.key === "Escape") setMenuOpen(false);
+});</code></pre><p class="step-result"><b>Uji:</b> menu terbuka, tertutup saat tautan dipilih, dan bisa dipakai keyboard.</p></div>
+          <div class="slide-finish"><p><b>Coba sendiri:</b> sesuaikan breakpoint dan pastikan menu tidak menutupi konten.</p><a class="lesson-action" href="hari-04/index.html">Coba hasil contoh ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="4" aria-labelledby="title-05" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 5 · TABS DAN ACCORDION</p><h2 id="title-05">Tabs Produk dan FAQ</h2><p>Dua pola interaksi: memilih satu panel, dan membuka/menutup jawaban.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Hubungkan setiap tab dengan panelnya</h3><p>Tombol tab menyimpan ID panel tujuan pada atribut <code>aria-controls</code>.</p><pre><code>&lt;button role="tab" aria-selected="true"
+  aria-controls="panel-detail"&gt;Detail&lt;/button&gt;
+&lt;section id="panel-detail" role="tabpanel"&gt;...&lt;/section&gt;</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Pilih tab dan sembunyikan panel lain</h3><p>Saat satu tab aktif, perbarui status semua tab dan visibilitas panel.</p><pre><code>for (const tab of tabs) {
+  const selected = tab === selectedTab;
+  tab.setAttribute("aria-selected", String(selected));
+  document.getElementById(
+    tab.getAttribute("aria-controls")
+  ).hidden = !selected;
+}</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Buka dan tutup jawaban FAQ</h3><pre><code>const isOpen = button.getAttribute("aria-expanded") === "true";
+button.setAttribute("aria-expanded", String(!isOpen));
+answer.hidden = isOpen;</code></pre><p class="step-result"><b>Uji:</b> tombol tab panah kiri/kanan; FAQ Enter/Space.</p></div>
+          <div class="slide-finish"><p><b>Coba sendiri:</b> tambahkan panel ulasan dan satu pertanyaan FAQ.</p><a class="lesson-action" href="hari-05/index.html">Coba hasil contoh ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="5" aria-labelledby="title-06" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 6 · CAROUSEL</p><h2 id="title-06">Slider Rekomendasi</h2><p>Array berisi slide, dan sebuah indeks menandai slide yang terlihat.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Simpan beberapa slide dalam array</h3><pre><code>const slides = [
+  { title: "Jurnal tanaman", description: "Amati bentuk daun." },
+  { title: "Peta pohon", description: "Catat lokasi pohon." },
+];
+let activeIndex = 0;</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Render konten berdasarkan indeks</h3><p>Fungsi render memperbarui teks, nomor slide, dan tombol.</p><pre><code>const activeSlide = slides[activeIndex];
+title.textContent = activeSlide.title;
+description.textContent = activeSlide.description;
+count.textContent = `${activeIndex + 1} dari ${slides.length}`;
+previous.disabled = activeIndex === 0;</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Ubah indeks dengan batas yang aman</h3><pre><code>next.addEventListener("click", () =&gt; {
+  if (activeIndex &lt; slides.length - 1) activeIndex += 1;
+  renderSlide();
+});</code></pre><p class="step-result"><b>Uji:</b> tombol tidak melewati slide pertama atau terakhir.</p></div>
+          <div class="slide-finish"><p><b>Coba sendiri:</b> ubah isi slide dan tampilkan indikator yang aktif.</p><a class="lesson-action" href="hari-06/index.html">Coba hasil contoh ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="6" aria-labelledby="title-07" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 7 · DIALOG</p><h2 id="title-07">Modal Detail Produk</h2><p>Gunakan dialog browser untuk menampilkan detail tanpa meninggalkan halaman.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Tambahkan dialog native di HTML</h3><pre><code>&lt;dialog id="product-dialog"&gt;
+  &lt;h2 id="dialog-title"&gt;&lt;/h2&gt;
+  &lt;p id="dialog-description"&gt;&lt;/p&gt;
+  &lt;form method="dialog"&gt;
+    &lt;button&gt;Tutup&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Cari data dari tombol yang diklik</h3><p>Simpan data produk dalam object, lalu gunakan <code>data-product</code> untuk mencari detailnya.</p><pre><code>const product = products[button.dataset.product];
+title.textContent = product.title;
+description.textContent = product.description;
+dialog.showModal();</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Tutup dialog dan kembalikan fokus</h3><p>Dialog native mendukung Escape. Setelah ditutup, fokus kembali ke tombol pembuka.</p><pre><code>dialog.addEventListener("close", () =&gt; {
+  lastTrigger.focus();
+});</code></pre><p class="step-result"><b>Uji:</b> buka dua produk berbeda, tutup dengan Escape dan tombol.</p></div>
+          <div class="slide-finish"><p><b>Coba sendiri:</b> tampilkan harga dan kategori produk pada dialog.</p><a class="lesson-action" href="hari-07/index.html">Coba hasil contoh ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="7" aria-labelledby="title-08" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 8 · FORM FEEDBACK</p><h2 id="title-08">Form Interaktif</h2><p>Form memberi feedback yang jelas saat input belum benar atau sudah siap.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Hubungkan form dan input</h3><p>Gunakan label yang terhubung ke input dan satu area untuk status.</p><pre><code>&lt;form id="interest-form"&gt;
+  &lt;label for="nickname"&gt;Nama panggilan&lt;/label&gt;
+  &lt;input id="nickname" required&gt;
+  &lt;label for="email"&gt;Email latihan&lt;/label&gt;
+  &lt;input id="email" type="email" required&gt;
+  &lt;label for="activity"&gt;Kegiatan pilihan&lt;/label&gt;
+  &lt;select id="activity" required&gt;...&lt;/select&gt;
+  &lt;button type="submit"&gt;Kirim&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id="form-status" role="status"&gt;&lt;/p&gt;</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Hentikan reload dan periksa input</h3><p>Cek semua input dan format email. Jika ada yang salah, fokuskan kembali ke kolom tersebut.</p><pre><code>form.addEventListener("submit", (event) =&gt; {
+  event.preventDefault();
+  const fields = [nickname, email, activity];
+  const invalidField = fields.find((field) =&gt;
+    !field.value.trim() || !field.validity.valid
+  );
+  if (invalidField) {
+    status.textContent = "Periksa kembali isianmu.";
+    invalidField.focus();
+    return;
+  }</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Tampilkan status berhasil</h3><pre><code>status.textContent = `Terima kasih, ${nickname.value.trim()}!`;
+form.reset();
+});</code></pre><p class="step-result"><b>Uji:</b> kosong, input berisi spasi, email salah, dan data valid.</p></div>
+          <div class="slide-finish"><p><b>Coba sendiri:</b> tambahkan pesan kesalahan khusus untuk format email.</p><a class="lesson-action" href="hari-08/index.html">Coba hasil contoh ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="8" aria-labelledby="title-09" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 9 · FILTER KATALOG</p><h2 id="title-09">Cari, Filter, dan Urutkan</h2><p>Data produk yang sama dapat ditampilkan dengan cara berbeda tanpa menghapus sumbernya.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Ambil nilai pencarian dan kategori</h3><pre><code>const query = search.value.trim().toLowerCase();
+const category = categorySelect.value;</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Saring produk yang cocok</h3><p>Gabungkan filter kategori dan pencarian nama.</p><pre><code>const visible = products
+  .filter((product) =&gt;
+    category === "semua" || product.category === category
+  )
+  .filter((product) =&gt;
+    product.name.toLowerCase().includes(query)
+  );</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Urutkan dan render hasil</h3><pre><code>visible.sort((a, b) =&gt; a.price - b.price);
+renderProducts(visible);</code></pre><p class="step-result"><b>Uji:</b> filter gabungan, hasil nol, reset filter, harga termurah/termahal.</p></div>
+          <div class="slide-finish"><p><b>Coba sendiri:</b> tambah pilihan urut harga menurun.</p><a class="lesson-action" href="hari-09/index.html">Coba hasil contoh ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="9" aria-labelledby="title-10" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 10 · STATE KERANJANG</p><h2 id="title-10">Keranjang dan Wishlist</h2><p>UI mengikuti state keranjang; jumlah dan subtotal dihitung dari datanya.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Pisahkan katalog dan pilihan pengguna</h3><pre><code>const products = [
+  { id: "journal", name: "Buku Lapangan", price: 45000 },
+];
+let cart = [];</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Tambah produk dan jumlahnya</h3><pre><code>const item = cart.find((entry) =&gt; entry.id === productId);
+if (item) item.quantity += 1;
+else cart.push({ id: productId, quantity: 1 });</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Hitung subtotal dari state</h3><pre><code>const subtotal = cart.reduce((sum, item) =&gt; {
+  const product = products.find((p) =&gt; p.id === item.id);
+  return sum + product.price * item.quantity;
+}, 0);</code></pre><p class="step-result"><b>Uji:</b> tambah item dua kali, hapus, dan amati subtotal.</p></div>
+          <div class="slide-finish"><p><b>Coba sendiri:</b> buat wishlist terpisah dari keranjang belanja.</p><a class="lesson-action" href="hari-10/index.html">Coba hasil contoh ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="10" aria-labelledby="title-11" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 11 · PREFERENSI BROWSER</p><h2 id="title-11">Tema dan Data Tersimpan</h2><p>Simpan preferensi sederhana di browser agar masih ada setelah halaman dimuat ulang.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Baca preferensi saat halaman dibuka</h3><p><code>localStorage</code> menyimpan teks. Gunakan JSON untuk membaca kembali nilai boolean dan daftar ID produk.</p><pre><code>const storageKeys = {
+  theme: "front-end-demo-theme",
+  saved: "front-end-demo-saved",
+};
+function readStorage(key, fallback) {
+  try {
+    const stored = localStorage.getItem(key);
+    return stored === null ? fallback : JSON.parse(stored);
+  } catch (error) {
+    console.error("Preferensi tidak dapat dibaca.", error);
+    status.textContent = "Penyimpanan tidak dapat dibaca.";
+    return fallback;
+  }
+}
+let darkMode = readStorage(storageKeys.theme, false) === true;
+let savedIds = readStorage(storageKeys.saved, []);</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Ubah tema dan simpan pilihan</h3><p>Helper penyimpanan mengubah nilai menjadi JSON dan memberi tahu pengguna jika penyimpanan gagal.</p><pre><code>function writeStorage(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    status.textContent = "Preferensi tersimpan.";
+  } catch (error) {
+    console.error("Preferensi tidak dapat disimpan.", error);
+    status.textContent = "Penyimpanan tidak tersedia.";
+  }
+}
+darkMode = !darkMode;
+document.body.classList.toggle("shop-dark", darkMode);
+writeStorage(storageKeys.theme, darkMode);</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Simpan daftar produk pilihan</h3><p>Gunakan array ID untuk menandai produk tersimpan, lalu render ulang katalog.</p><pre><code>savedIds = savedIds.includes(id)
+  ? savedIds.filter((savedId) =&gt; savedId !== id)
+  : [...savedIds, id];
+writeStorage(storageKeys.saved, savedIds);</code></pre><p class="step-result"><b>Ingat:</b> data lokal bukan database, sinkronisasi, atau tempat data sensitif.</p></div>
+          <div class="slide-finish"><p><b>Coba sendiri:</b> reload halaman untuk mengecek tema dan produk tersimpan tetap ada.</p><a class="lesson-action" href="hari-11/index.html">Coba hasil contoh ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="11" aria-labelledby="title-12" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 12 · FETCH DAN ASYNC</p><h2 id="title-12">Muat Katalog JSON</h2><p>Kita meminta data, menunggu respons, lalu menampilkan loading, error, atau hasil.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Jalankan proyek lewat Live Server</h3><p>Browser membatasi pembacaan file JSON jika halaman dibuka langsung melalui <code>file://</code>. Simpan <code>products.json</code> di folder yang sama dengan halaman.</p><pre><code>[
+  { "name": "Buku Lapangan", "price": 45000 },
+  { "name": "Botol Jelajah", "price": 60000 }
+]</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Ambil data asynchronous</h3><pre><code>async function loadProducts() {
+  status.textContent = "Memuat katalog…";
+  const response = await fetch("products.json");
+  if (!response.ok) throw new Error("Request gagal");
+  const products = await response.json();</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Tampilkan data atau pesan error</h3><pre><code>  renderProducts(products);
+  status.textContent = `${products.length} produk dimuat`;
+}
+loadProducts().catch(() =&gt; {
+  status.textContent = "Katalog gagal dimuat. Coba lagi.";
+});</code></pre><p class="step-result"><b>Uji:</b> ubah nama file sementara untuk melihat kondisi error.</p></div>
+          <div class="slide-finish"><p><b>Coba sendiri:</b> tambahkan tombol muat ulang dan pesan katalog kosong.</p><a class="lesson-action" href="hari-12/index.html">Coba hasil contoh ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="12" aria-labelledby="title-13" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 13 · URL DAN PAGINATION</p><h2 id="title-13">Filter yang Bisa Dibagikan</h2><p>Kata kunci dan nomor halaman menjadi bagian alamat website.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Baca filter dari URL</h3><pre><code>const params = new URLSearchParams(window.location.search);
+let query = params.get("q") || "";
+let page = Number(params.get("page")) || 1;</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Saring data dan ambil satu halaman</h3><pre><code>const matches = products.filter((name) =&gt;
+  name.toLowerCase().includes(query.toLowerCase())
+);
+const visible = matches.slice((page - 1) * pageSize, page * pageSize);</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Perbarui alamat saat pilihan berubah</h3><pre><code>const params = new URLSearchParams();
+if (query) params.set("q", query);
+if (page &gt; 1) params.set("page", String(page));
+history.replaceState({}, "", `?${params}`);</code></pre><p class="step-result"><b>Uji:</b> cari, pindah halaman, reload, dan amati alamat.</p></div>
+          <div class="slide-finish"><p><b>Coba sendiri:</b> reset halaman ke 1 setiap kali kata kunci berubah.</p><a class="lesson-action" href="hari-13/index.html">Coba hasil contoh ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="13" aria-labelledby="title-14" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 14 · INTEGRASI</p><h2 id="title-14">Storefront Interaktif</h2><p>Kita gabungkan komponen yang sudah dibuat menjadi satu alur belanja.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Susun alur pengguna</h3><p>Mulai dari menu, lihat rekomendasi, cari/filter produk, buka detail, lalu tambahkan ke keranjang.</p><pre><code>Menu → Carousel → Filter katalog
+    → Dialog produk → Keranjang</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Gunakan data dan state bersama</h3><p>Data produk menjadi sumber katalog dan detail; state keranjang menjadi sumber jumlah dan subtotal.</p><pre><code>const product = products.find((item) =&gt; item.id === id);
+cart.set(id, (cart.get(id) || 0) + 1);
+renderCart();</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Uji alur, bukan hanya tombol satu-satu</h3><ul><li>Buka menu dan tutup dengan Escape.</li><li>Cari produk dan buka detail hasilnya.</li><li>Tambah produk, cek badge dan subtotal.</li><li>Uji kosong, keyboard, serta layar mobile.</li></ul></div>
+          <div class="slide-finish"><p><b>Coba sendiri:</b> temukan satu bug dengan mengikuti alur pengguna dari awal.</p><a class="lesson-action" href="hari-14/index.html">Coba hasil contoh ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="14" aria-labelledby="title-15" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 15 · CAPSTONE</p><h2 id="title-15">Bangun Website Klub Jelajah</h2><p>Hari ini kita merancang struktur dan membuat alur utama website.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Tentukan halaman dan alur</h3><p>Pilih isi Beranda, Kegiatan, dan Jurnal. Gambar navigasi dan satu alur interaktif yang akan dibuat.</p><pre><code>Beranda → Kegiatan → Detail kegiatan
+                  → Catatan jurnal</code></pre></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Siapkan HTML dan data</h3><p>Gunakan HTML semantik dan CSS dari Part 1. Simpan kegiatan sebagai array of objects.</p><pre><code>const activities = [
+  { title: "Jurnal tanaman", description: "Amati satu tanaman." },
+  { title: "Peta pohon", description: "Catat pohon sekitar." },
+];</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Buat komponen interaktif utama</h3><p>Pilih navigasi mobile, carousel kegiatan, dialog detail, dan form/jurnal. Implementasikan satu per satu, lalu uji sebelum lanjut.</p><p class="step-result"><b>Target hari ini:</b> struktur halaman, navigasi, dan satu komponen utama bekerja.</p></div>
+          <div class="slide-finish"><p><b>Persiapan besok:</b> catat bagian yang perlu diuji, diperbaiki, atau dibuat lebih mudah dipahami.</p><a class="lesson-action" href="proyek-akhir/index.html">Lihat contoh capstone ↗</a></div>
+        </article>
+
+        <article class="lesson-slide" data-slide="15" aria-labelledby="title-16" hidden>
+          <header class="slide-heading"><p class="eyebrow">HARI 16 · CAPSTONE</p><h2 id="title-16">Poles, Uji, dan Presentasikan</h2><p>Kita lanjutkan proyek yang sama. Fokusnya memastikan orang lain dapat menggunakannya.</p></header>
+          <div class="build-step"><span>LANGKAH 1</span><h3>Uji alur dengan checklist</h3><ul><li>Apakah menu bisa dibuka dan ditutup?</li><li>Apakah carousel, dialog, dan form merespons?</li><li>Apakah pesan error dan daftar kosong jelas?</li><li>Apakah semua kontrol bisa dicapai dengan keyboard?</li></ul></div>
+          <div class="build-step"><span>LANGKAH 2</span><h3>Temukan dan perbaiki masalah</h3><p>Tulis hasil yang diharapkan, coba fitur, lalu bandingkan. Periksa Console dan ubah satu hal setiap kali.</p><pre><code>Event terjadi → state berubah
+→ tampilan diperbarui → uji lagi</code></pre></div>
+          <div class="build-step"><span>LANGKAH 3</span><h3>Ceritakan cara kerjanya</h3><p>Tunjukkan satu fitur dan jelaskan: data apa yang dipakai, event apa yang memicu kode, state apa yang berubah, dan bagian halaman mana yang diperbarui.</p><p class="step-result"><b>Target akhir:</b> orang lain bisa mencoba proyek dan memahami interaksi utamanya.</p></div>
+          <div class="slide-finish"><p><b>Refleksi:</b> konsep Python apa yang kamu pakai kembali, dan apa hal baru tentang browser yang kamu pelajari?</p><a class="lesson-action" href="proyek-akhir/index.html">Buka capstone ↗</a></div>
+        </article>
+
+        <div class="slide-controls">
+          <button id="previous-slide" class="quiet-button" type="button" disabled>← Sebelumnya</button>
+          <p id="current-slide" aria-live="polite">1 / 16</p>
+          <button id="next-slide" class="primary-button" type="button">Langkah berikutnya →</button>
+        </div>
+      </section>
+      <p class="presentation-footer"><a href="materi.html">Buka instruksi latihan mandiri</a> · <a href="../contoh-jawaban/README.md">Lihat contoh jawaban</a></p>
+    </main>
+    <footer><p>Belajar JavaScript dengan membangun komponen web</p></footer>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hari 1 — Kalkulator Diskon</title>
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <nav class="course-nav"><a href="../index.html">← Peta proyek</a><a href="../materi.html#hari-01">Materi Hari 1</a></nav>
+    <main class="lesson-app">
+      <header class="lesson-intro"><p class="eyebrow">HARI 1 · DASAR JS DALAM KOMPONEN</p><h1>Kalkulator <span>Diskon</span></h1><p>Masukkan harga dan diskon untuk melihat harga akhir. Dasar variabel, fungsi, operator, dan event langsung dipakai.</p></header>
+      <section class="demo-panel">
+        <h2>Hitung harga promo</h2>
+        <label for="price">Harga produk (Rp)</label><input id="price" type="number" min="0" value="150000">
+        <label for="discount">Diskon (%)</label><input id="discount" type="number" min="0" max="100" value="20">
+        <button id="calculate" type="button">Hitung harga</button>
+        <p id="result" class="demo-output" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </body>
+</html>

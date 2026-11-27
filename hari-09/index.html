@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hari 9 — Katalog dengan Filter</title>
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <nav class="course-nav"><a href="../index.html">← Peta proyek</a><a href="../materi.html#hari-09">Materi Hari 9</a></nav>
+    <main class="lesson-app">
+      <header class="lesson-intro"><p class="eyebrow">HARI 9 · CARI, FILTER, SORT</p><h1>Katalog <span>Jelajah</span></h1><p>Gabungkan kata kunci, kategori, dan urutan harga.</p></header>
+      <section class="demo-panel">
+        <label for="search">Cari produk</label><input id="search" type="search" placeholder="Cari nama atau kategori">
+        <label for="category">Kategori</label><select id="category"><option value="semua">Semua kategori</option><option value="catatan">Catatan</option><option value="pengamatan">Pengamatan</option><option value="perlengkapan">Perlengkapan</option></select>
+        <label for="sort">Urutkan harga</label><select id="sort"><option value="default">Pilihan</option><option value="low">Termurah</option><option value="high">Termahal</option></select>
+        <p id="result-count" class="demo-output" aria-live="polite"></p><div id="products" class="product-grid"></div>
+      </section>
+    </main>
+  </body>
+</html>

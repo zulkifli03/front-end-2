@@ -1,0 +1,26 @@
+.concept-library { display: grid; gap: 14px; }
+.concept-library > .eyebrow { margin-bottom: -10px; color: var(--teal); }
+.concept-library > h2 { margin-bottom: 0; font-size: clamp(1.7rem, 4vw, 2.25rem); letter-spacing: -.04em; }
+.concept-intro { max-width: 760px; margin-bottom: 3px; color: var(--muted); }
+.concept-card { padding: 22px 24px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+.concept-card h3 { margin-bottom: 9px; font-size: 1.25rem; }
+.concept-card p { margin-block: 9px; }
+.concept-card pre { max-width: 100%; margin: 12px 0; padding: 15px 17px; overflow-x: auto; border-radius: 9px; color: #e6f3ec; background: #173d43; font-size: .9rem; line-height: 1.55; tab-size: 2; }
+.concept-card pre code { color: inherit; }
+.concept-card li { margin-block: 5px; }
+.concept-card ul { padding-left: 22px; }
+.table-wrap { margin-block: 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; }
+.operator-table { width: 100%; min-width: 720px; border-collapse: collapse; text-align: left; }
+.operator-table th, .operator-table td { padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.operator-table thead th { color: #fff; background: #24564e; }
+.operator-table tbody th { width: 120px; color: #34524d; white-space: nowrap; }
+.operator-table tbody tr:last-child th, .operator-table tbody tr:last-child td { border-bottom: 0; }
+.operator-table tbody tr:nth-child(even) { background: #f7faf8; }
+.operator-table code { white-space: nowrap; }
+.concept-callout { margin-block: 13px; padding: 12px 14px; border-left: 4px solid #d68748; border-radius: 6px; background: #fff7eb; }
+.lesson-note pre { max-width: 100%; margin: 12px 0; padding: 13px 15px; overflow-x: auto; border-radius: 9px; color: #e6f3ec; background: #173d43; font-size: .88rem; line-height: 1.5; }
+.lesson-note pre code { color: inherit; }
+@media (max-width: 560px) {
+  .concept-card { padding: 17px; }
+  .concept-card pre { padding: 12px; font-size: .82rem; }
+}

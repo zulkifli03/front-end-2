@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hari 8 — Form Interaktif</title>
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <nav class="course-nav"><a href="../index.html">← Peta proyek</a><a href="../materi.html#hari-08">Materi Hari 8</a></nav>
+    <main class="lesson-app">
+      <header class="lesson-intro"><p class="eyebrow">HARI 8 · FORM FEEDBACK</p><h1>Gabung <span>Klub Jelajah</span></h1><p>Form ini hanya simulasi lokal. Tidak ada pendaftaran yang dikirim ke server.</p></header>
+      <section class="demo-panel">
+        <h2>Form minat kegiatan</h2>
+        <form id="interest-form" novalidate>
+          <label for="nickname">Nama panggilan</label><input id="nickname" name="nickname" maxlength="30" autocomplete="off" required>
+          <label for="email">Email latihan</label><input id="email" name="email" type="email" placeholder="contoh@example.test" required>
+          <label for="activity">Kegiatan yang diminati</label><select id="activity" name="activity" required><option value="">Pilih kegiatan</option><option>Jurnal tanaman</option><option>Peta pohon</option><option>Galeri pengamatan</option></select>
+          <button type="submit">Periksa formulir</button>
+        </form>
+        <p id="form-status" class="demo-output" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </body>
+</html>

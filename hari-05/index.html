@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hari 5 — Tabs dan FAQ</title>
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <nav class="course-nav"><a href="../index.html">← Peta proyek</a><a href="../materi.html#hari-05">Materi Hari 5</a></nav>
+    <main class="lesson-app">
+      <header class="lesson-intro"><p class="eyebrow">HARI 5 · TABS DAN ACCORDION</p><h1>Detail <span>Produk</span></h1><p>Tabs memilih satu panel informasi. FAQ membuka dan menutup jawaban.</p></header>
+      <section class="demo-panel">
+        <h2>Teropong Mini</h2>
+        <div class="tab-list" role="tablist" aria-label="Informasi produk">
+          <button id="tab-detail" class="product-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-detail" tabindex="0">Detail</button>
+          <button id="tab-spesifikasi" class="product-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-spesifikasi" tabindex="-1">Spesifikasi</button>
+        </div>
+        <section id="panel-detail" role="tabpanel" aria-labelledby="tab-detail" tabindex="0"><p>Teropong ringan untuk mengamati objek dari jarak aman.</p></section>
+        <section id="panel-spesifikasi" role="tabpanel" aria-labelledby="tab-spesifikasi" tabindex="0" hidden><p>Berat 180 g · Pembesaran 4× · Tas kain termasuk.</p></section>
+      </section>
+      <section class="demo-panel"><h2>Pertanyaan umum</h2>
+        <div class="faq-item"><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-answer-1">Apakah cocok untuk pemula?</button><p id="faq-answer-1" hidden>Ya, gunakan bersama pendamping dan ikuti petunjuknya.</p></div>
+        <div class="faq-item"><button type="button" class="faq-toggle" aria-expanded="false" aria-controls="faq-answer-2">Bagaimana cara merawatnya?</button><p id="faq-answer-2" hidden>Simpan di tempat kering dan bersihkan dengan kain lembut.</p></div>
+      </section>
+    </main>
+  </body>
+</html>

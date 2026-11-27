@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hari 14 — Storefront Terintegrasi</title>
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <nav class="course-nav"><a href="../index.html">← Peta proyek</a><a href="../materi.html#hari-14">Materi Hari 14</a></nav>
+    <main class="lesson-app">
+      <header class="lesson-intro"><p class="eyebrow">HARI 14 · INTEGRASI KOMPONEN</p><h1>Storefront <span>Jelajah</span></h1><p>Uji alur dari navigasi hingga detail produk dan keranjang. Semua state harus tetap sinkron.</p></header>
+      <nav class="shop-nav" aria-label="Navigasi demo">
+        <strong>Jelajah Shop</strong><button id="menu-toggle" class="shop-nav__toggle" type="button" aria-expanded="false" aria-controls="menu-links">Buka menu</button>
+        <div id="menu-links" class="shop-nav__links"><a href="#pilihan">Pilihan</a><a href="#katalog">Katalog</a><a href="#keranjang">Keranjang <span id="nav-count">0</span></a></div>
+      </nav>
+      <section id="pilihan" class="demo-panel">
+        <div class="storefront-hero"><p class="eyebrow">PILIHAN KLUB</p><div id="featured"></div>
+          <div class="slider-controls"><button id="previous" type="button">← Sebelumnya</button><span id="slide-count"></span><button id="next" type="button">Berikutnya →</button></div>
+        </div>
+      </section>
+      <section id="katalog" class="demo-panel">
+        <h2>Katalog perlengkapan</h2><label for="search">Cari produk</label><input id="search" type="search" placeholder="Cari nama atau kategori">
+        <label for="category">Kategori</label><select id="category"><option value="semua">Semua kategori</option><option value="catatan">Catatan</option><option value="perlengkapan">Perlengkapan</option><option value="pengamatan">Pengamatan</option></select>
+        <p id="result-count" class="demo-output" aria-live="polite"></p><div id="products" class="product-grid"></div>
+      </section>
+      <section id="keranjang" class="demo-panel"><h2>Keranjang</h2><div id="cart"></div><p id="subtotal" class="demo-output"></p></section>
+      <dialog id="detail-dialog" class="demo-dialog" aria-labelledby="dialog-title">
+        <h2 id="dialog-title"></h2><p id="dialog-description"></p><form method="dialog"><button type="submit">Tutup</button></form>
+      </dialog>
+      <p id="app-status" class="lesson-footnote" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

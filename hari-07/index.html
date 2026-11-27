@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hari 7 — Modal Produk</title>
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <nav class="course-nav"><a href="../index.html">← Peta proyek</a><a href="../materi.html#hari-07">Materi Hari 7</a></nav>
+    <main class="lesson-app">
+      <header class="lesson-intro"><p class="eyebrow">HARI 7 · DIALOG</p><h1>Modal Detail <span>Produk</span></h1><p>Dialog native mendukung Escape dan fokus modal bawaan browser.</p></header>
+      <section class="demo-panel">
+        <h2>Perlengkapan pilihan</h2>
+        <div class="product-grid">
+          <article class="product-card"><h3>Buku Lapangan</h3><p>Rp45.000</p><button class="detail-button" type="button" data-product="buku">Lihat detail</button></article>
+          <article class="product-card"><h3>Teropong Mini</h3><p>Rp125.000</p><button class="detail-button" type="button" data-product="teropong">Lihat detail</button></article>
+        </div>
+      </section>
+      <dialog id="product-dialog" class="demo-dialog" aria-labelledby="dialog-title">
+        <h2 id="dialog-title"></h2><p id="dialog-description"></p>
+        <form method="dialog"><button type="submit">Tutup</button></form>
+      </dialog>
+    </main>
+  </body>
+</html>

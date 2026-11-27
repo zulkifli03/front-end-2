@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hari 4 — Navigasi Mobile</title>
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <nav class="course-nav"><a href="../index.html">← Peta proyek</a><a href="../materi.html#hari-04">Materi Hari 4</a></nav>
+    <main class="lesson-app">
+      <header class="lesson-intro"><p class="eyebrow">HARI 4 · NAVIGASI RESPONSIF</p><h1>Menu <span>Klub Jelajah</span></h1><p>Gunakan tombol di bawah untuk mencoba pola menu mobile. Ubah ukuran jendela agar link berubah susunan.</p></header>
+      <nav class="shop-nav" aria-label="Navigasi demo">
+        <strong>Jelajah</strong>
+        <button id="menu-toggle" class="shop-nav__toggle" type="button" aria-expanded="false" aria-controls="menu-links">Buka menu</button>
+        <div id="menu-links" class="shop-nav__links">
+          <a href="#kegiatan">Kegiatan</a><a href="#tentang">Tentang klub</a><a href="#kontak">Kontak</a>
+        </div>
+      </nav>
+      <section id="kegiatan" class="demo-panel"><h2>Kegiatan minggu ini</h2><p>Menu dapat ditutup dengan memilih tautan atau tombol Escape.</p><p id="menu-status" class="demo-output" role="status">Menu tertutup.</p></section>
+    </main>
+  </body>
+</html>

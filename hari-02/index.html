@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hari 2 — Promo dan Ongkir</title>
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="../lesson.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <nav class="course-nav"><a href="../index.html">← Peta proyek</a><a href="../materi.html#hari-02">Materi Hari 2</a></nav>
+    <main class="lesson-app">
+      <header class="lesson-intro"><p class="eyebrow">HARI 2 · KONDISI CHECKOUT</p><h1>Promo dan <span>Ongkir</span></h1><p>Gabungkan fungsi dan kondisi untuk menghitung potongan serta biaya pengiriman.</p></header>
+      <section class="demo-panel">
+        <h2>Ringkasan checkout</h2>
+        <label for="subtotal">Subtotal (Rp)</label><input id="subtotal" type="number" min="0" value="180000">
+        <label for="promo">Kode promo</label><input id="promo" value="JELAJAH10" autocomplete="off">
+        <button id="checkout" type="button">Hitung total</button>
+        <p id="promo-message" class="demo-output" role="status"></p>
+        <p id="checkout-total" class="demo-output"></p>
+      </section>
+    </main>
+  </body>
+</html>

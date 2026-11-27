@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Materi proyek JavaScript untuk membangun komponen website modern.">
+    <title>Materi Belajar — JavaScript untuk Web</title>
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="materi.css">
+  </head>
+  <body>
+    <nav class="course-nav"><a href="index.html">← Peta proyek</a><a href="presentasi-siswa.html">Presentasi langkah demi langkah</a><a href="../contoh-jawaban/README.md">Contoh jawaban</a></nav>
+    <header class="hero">
+      <p class="eyebrow">MATERI SISWA · 16 PERTEMUAN</p>
+      <h1>JavaScript<br><span>untuk web modern</span></h1>
+      <p class="intro">Kamu sudah belajar dasar pemrograman lewat Python. Sekarang gabungkan konsep tersebut untuk membangun interaksi yang sering digunakan di website.</p>
+      <p class="note">Dasar dipakai sambil membuat komponen, bukan diulang sebagai pelajaran terpisah.</p>
+    </header>
+    <main class="lesson-notes">
+      <section class="lesson-instructions">
+        <h2>Cara belajar</h2>
+        <ol>
+          <li>Buka contoh dari <a href="index.html">peta proyek</a>, lalu bangun versi sendiri di folder terpisah.</li>
+          <li>Hubungkan JavaScript dengan <code>&lt;script src='script.js' defer&gt;</code>.</li>
+          <li>Gunakan pengetahuan Python untuk memahami variabel, kondisi, fungsi, list, loop, dan object. Fokuskan latihan pada DOM, event, dan state browser.</li>
+          <li>Jika menemukan istilah atau simbol yang lupa, buka <a href="#konsep-dasar">referensi konsep dan operator JavaScript</a> di halaman ini.</li>
+          <li>Uji komponen dengan mouse dan keyboard, input normal dan tepi, serta layar sempit.</li>
+          <li>Lihat <a href="../contoh-jawaban/README.md">contoh jawaban</a> setelah berusaha sendiri.</li>
+        </ol>
+        <p>Hari 12 memakai <code>fetch()</code> untuk membaca JSON lokal. Jalankan dengan Live Server atau server lokal; fetch tidak berjalan dengan benar melalui <code>file://</code>.</p>
+        <p>Gunakan data pura-pura. Tidak ada proyek yang mengirim informasi pribadi ke server.</p>
+      </section>
+
+      <section class="concept-library" id="konsep-dasar">
+        <p class="eyebrow">BEKAL KONSEP</p>
+        <h2>Konsep JavaScript yang akan kita pakai</h2>
+        <p class="concept-intro">Kamu sudah mengenal banyak ide pemrograman dari Python. Bagian ini menunjukkan bentuk JavaScript dan bagaimana konsep itu dipakai di halaman web. Tidak perlu menghafal semuanya sekaligus—gunakan sebagai referensi saat mengerjakan proyek.</p>
+
+        <article class="concept-card">
+          <h3>1. Variabel, nilai, dan tipe data</h3>
+          <p>Variabel memberi nama pada nilai. Gunakan <code>const</code> saat nama variabel tidak akan menunjuk ke nilai lain, dan <code>let</code> saat nilainya perlu diperbarui. Hindari <code>var</code> dalam materi ini.</p>
+          <pre><code>const productName = "Buku Lapangan"; // string
+const price = 45000;                 // number
+const inStock = true;                // boolean
+let quantity = 1;                    // number yang dapat berubah</code></pre>
+          <p>Array menampung kumpulan nilai; object mengelompokkan beberapa informasi tentang satu benda. Pola <em>array of objects</em> cocok untuk data katalog.</p>
+          <pre><code>const products = [
+  { name: "Buku Lapangan", price: 45000, inStock: true },
+  { name: "Botol Jelajah", price: 60000, inStock: false },
+];</code></pre>
+          <p>Nilai dari kolom input HTML dibaca sebagai teks. Ubah dahulu jika akan dihitung:</p>
+          <pre><code>const rawPrice = document.getElementById("price").value;
+const price = Number(rawPrice);</code></pre>
+        </article>
+
+        <article class="concept-card">
+          <h3>2. Operator yang sering dipakai</h3>
+          <p>Operator melakukan perhitungan, membandingkan nilai, atau menggabungkan kondisi. Berikut operator yang akan ditemui di proyek ini.</p>
+          <div class="table-wrap">
+            <table class="operator-table">
+              <thead><tr><th>Kelompok</th><th>Operator</th><th>Arti</th><th>Contoh</th></tr></thead>
+              <tbody>
+                <tr><th>Aritmatika</th><td><code>+</code></td><td>Tambah angka; juga dapat menggabungkan teks.</td><td><code>subtotal + shipping</code></td></tr>
+                <tr><th>Aritmatika</th><td><code>-</code></td><td>Pengurangan.</td><td><code>subtotal - discount</code></td></tr>
+                <tr><th>Aritmatika</th><td><code>*</code></td><td>Perkalian.</td><td><code>price * quantity</code></td></tr>
+                <tr><th>Aritmatika</th><td><code>/</code></td><td>Pembagian.</td><td><code>total / people</code></td></tr>
+                <tr><th>Aritmatika</th><td><code>%</code></td><td>Sisa pembagian.</td><td><code>7 % 2 // hasilnya 1</code></td></tr>
+                <tr><th>Aritmatika</th><td><code>**</code></td><td>Pangkat.</td><td><code>2 ** 3 // hasilnya 8</code></td></tr>
+                <tr><th>Penugasan</th><td><code>=</code></td><td>Menyimpan nilai ke variabel; bukan tanda “sama dengan” untuk membandingkan.</td><td><code>let page = 1</code></td></tr>
+                <tr><th>Penugasan</th><td><code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code></td><td>Hitung lalu simpan kembali ke variabel.</td><td><code>quantity += 1</code></td></tr>
+                <tr><th>Perbandingan</th><td><code>===</code>, <code>!==</code></td><td>Sama dengan / tidak sama dengan, termasuk memeriksa tipe data.</td><td><code>code === "JELAJAH10"</code></td></tr>
+                <tr><th>Perbandingan</th><td><code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code></td><td>Lebih besar, minimal, lebih kecil, maksimal.</td><td><code>subtotal &gt;= 100000</code></td></tr>
+                <tr><th>Logika</th><td><code>&amp;&amp;</code></td><td>AND: kedua kondisi harus benar.</td><td><code>hasCode &amp;&amp; subtotal &gt;= 100000</code></td></tr>
+                <tr><th>Logika</th><td><code>||</code></td><td>OR: minimal satu kondisi benar.</td><td><code>name === "" || price &lt; 0</code></td></tr>
+                <tr><th>Logika</th><td><code>!</code></td><td>NOT: membalik nilai boolean.</td><td><code>!inStock</code></td></tr>
+                <tr><th>Kondisi singkat</th><td><code>? :</code></td><td>Memilih satu dari dua nilai berdasarkan kondisi.</td><td><code>inStock ? "Tersedia" : "Habis"</code></td></tr>
+                <tr><th>Nilai cadangan</th><td><code>??</code></td><td>Gunakan nilai cadangan hanya jika nilai kiri <code>null</code> atau <code>undefined</code>.</td><td><code>name ?? "Produk baru"</code></td></tr>
+                <tr><th>Tipe / perubahan</th><td><code>typeof</code>, <code>++</code>, <code>--</code></td><td>Periksa tipe data; tambah atau kurangi angka satu.</td><td><code>typeof price</code>, <code>page++</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="concept-callout"><strong>Bedakan:</strong> <code>=</code> memberikan nilai, sedangkan <code>===</code> membandingkan nilai. Biasakan <code>===</code>/<code>!==</code>; jangan memakai <code>==</code>/<code>!=</code> pada latihan ini karena keduanya dapat mengubah tipe data saat membandingkan.</div>
+          <p>Urutan operasi mengikuti aturan matematika: perkalian dan pembagian didahulukan daripada penjumlahan dan pengurangan. Gunakan tanda kurung agar maksud rumus jelas.</p>
+          <pre><code>const discount = subtotal * (10 / 100);
+const total = (subtotal - discount) + shipping;</code></pre>
+        </article>
+
+        <article class="concept-card">
+          <h3>3. Kondisi, fungsi, dan perulangan</h3>
+          <p>Kondisi memilih tindakan. Fungsi memberi nama pada tugas yang bisa dipakai kembali. Perulangan menjalankan pola yang sama untuk setiap data.</p>
+          <pre><code>function getShipping(subtotal) {
+  if (subtotal &gt;= 150000) {
+    return 0;
+  }
+  return 12000;
+}
+
+for (const product of products) {
+  console.log(product.name);
+}</code></pre>
+          <p>Gunakan <code>return</code> untuk mengembalikan hasil dari fungsi. Gunakan <code>else</code> atau kondisi lain jika ada pilihan tambahan. Loop seperti <code>for...of</code> berguna untuk membaca setiap item array.</p>
+        </article>
+
+        <article class="concept-card">
+          <h3>4. Memilih elemen HTML dengan jelas</h3>
+          <p>ID adalah nama unik untuk satu elemen dalam satu halaman. Class dan nama tag dapat dipakai berulang, sehingga metode <code>getElements...</code> mengembalikan kumpulan elemen.</p>
+          <pre><code>// Satu elemen berdasarkan ID (tanpa tanda #)
+const result = document.getElementById("result");
+
+// Kumpulan elemen berdasarkan class atau nama tag
+const cards = document.getElementsByClassName("product-card");
+const paragraphs = document.getElementsByTagName("p");
+
+for (const card of cards) {
+  console.log(card.textContent);
+}</code></pre>
+          <ul>
+            <li><code>getElementById("result")</code> menghasilkan satu elemen atau <code>null</code> jika ID tidak ditemukan.</li>
+            <li><code>getElementsByClassName("product-card")</code> dan <code>getElementsByTagName("p")</code> menghasilkan <code>HTMLCollection</code>, bukan satu elemen. Karena class/tag dapat berulang, hasilnya bisa berisi banyak elemen atau kosong.</li>
+            <li>Nama ID di HTML harus unik. Panggil metode dengan <code>document</code> dan tulis nama ID tanpa <code>#</code>.</li>
+          </ul>
+          <p>Setelah elemen ditemukan, gunakan <code>textContent</code> untuk teks, <code>classList</code> untuk class CSS, dan <code>addEventListener()</code> untuk merespons event. Hindari memasukkan input pengguna dengan <code>innerHTML</code>.</p>
+        </article>
+
+        <article class="concept-card">
+          <h3>5. Event dan state antarmuka</h3>
+          <p>Event adalah kejadian di browser—misalnya tombol diklik, teks berubah, atau form dikirim. <em>State</em> adalah data yang sedang dipakai untuk menentukan tampilan saat ini.</p>
+          <pre><code>let isMenuOpen = false;
+const toggle = document.getElementById("menu-toggle");
+const menu = document.getElementById("menu");
+
+toggle.addEventListener("click", () =&gt; {
+  isMenuOpen = !isMenuOpen;
+  menu.classList.toggle("is-open", isMenuOpen);
+  toggle.setAttribute("aria-expanded", String(isMenuOpen));
+});</code></pre>
+          <p>Urutannya: pengguna melakukan aksi → event berjalan → state berubah → tampilan diperbarui. Untuk form, gunakan event <code>submit</code> dan <code>event.preventDefault()</code> bila halaman tidak perlu reload.</p>
+        </article>
+
+        <article class="concept-card">
+          <h3>6. Array dan cara mengolah data</h3>
+          <p>Array dapat dicari, disaring, dipetakan, dan dihitung tanpa menulis loop manual untuk setiap kebutuhan.</p>
+          <pre><code>const available = products.filter((product) =&gt; product.inStock);
+const names = products.map((product) =&gt; product.name);
+const total = cart.reduce((sum, item) =&gt; sum + item.price, 0);
+const found = products.find((product) =&gt; product.name === "Buku Lapangan");</code></pre>
+          <ul><li><code>filter()</code> menghasilkan semua item yang cocok.</li><li><code>map()</code> menghasilkan array baru dari setiap item.</li><li><code>find()</code> menghasilkan item pertama yang cocok atau <code>undefined</code>.</li><li><code>reduce()</code> menggabungkan item menjadi satu nilai, misalnya total.</li><li><code>sort()</code> mengurutkan array; jika data sumber perlu dipertahankan, urutkan salinannya terlebih dahulu.</li></ul>
+        </article>
+
+        <article class="concept-card">
+          <h3>7. Penyimpanan dan data asynchronous</h3>
+          <p><code>localStorage</code> menyimpan teks pada browser yang sama. JSON membantu mengubah array/object menjadi teks dan membacanya kembali.</p>
+          <pre><code>localStorage.setItem("cart", JSON.stringify(cart));
+const savedCart = JSON.parse(localStorage.getItem("cart") || "[]");</code></pre>
+          <p><code>fetch()</code> meminta data secara asynchronous. Kata kunci <code>await</code> menunggu proses selesai; selalu periksa respons dan tampilkan kondisi loading/error.</p>
+          <pre><code>const response = await fetch("products.json");
+if (!response.ok) throw new Error("Data gagal dimuat");
+const products = await response.json();</code></pre>
+          <p>Data <code>localStorage</code> bukan database online dan tidak cocok untuk data sensitif. Jalankan latihan fetch melalui Live Server, bukan langsung dengan <code>file://</code>.</p>
+        </article>
+      </section>
+
+      <details class="lesson-note" id="hari-01" open>
+        <summary><span>Hari 1</span> Kalkulator diskon — dasar JS dalam interaksi</summary>
+        <p><strong>Gabungkan:</strong> menghubungkan script, <code>const</code>/<code>let</code>, tipe data, template literal, operator, fungsi, event.</p>
+        <p><strong>Operator yang dipakai:</strong> <code>-</code> untuk harga setelah diskon, <code>*</code> dan <code>/</code> untuk menghitung potongan, <code>&gt;</code>/<code>&lt;</code> untuk validasi, serta <code>||</code> untuk menggabungkan kondisi input yang salah.</p>
+        <pre><code>const savings = price * (discountPercent / 100);
+const finalPrice = price - savings;
+if (price &lt; 0 || discountPercent &gt; 100) {
+  // tampilkan pesan validasi
+}</code></pre>
+        <p><strong>Buat:</strong> kalkulator harga akhir. Pengguna memasukkan harga dan diskon, lalu melihat jumlah hemat dan harga setelah diskon.</p>
+        <ul><li>Ubah harga/diskon dan perbarui hasil melalui tombol.</li><li>Tolak input kosong, negatif, atau diskon di atas 100%.</li><li>Gunakan fungsi untuk perhitungan dan <code>textContent</code> untuk output.</li></ul>
+        <p><strong>Berhasil jika:</strong> hasil benar untuk input berubah dan input tidak valid menghasilkan pesan, bukan angka palsu.</p>
+        <p><a class="lesson-action" href="hari-01/index.html">Coba contoh Hari 1</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-02">
+        <summary><span>Hari 2</span> Promo dan ongkir — kondisi checkout</summary>
+        <p><strong>Gabungkan:</strong> boolean, perbandingan, <code>if/else</code>, fungsi, aturan bisnis.</p>
+        <p><strong>Operator yang dipakai:</strong> <code>===</code> membandingkan kode promo secara tepat, <code>&amp;&amp;</code> memastikan kode cocok sekaligus subtotal memenuhi batas, <code>&gt;=</code> menguji batas minimum, <code>?</code>/<code>:</code> memilih ongkir, dan <code>+</code>/<code>-</code> menghitung total.</p>
+        <pre><code>const promoIsValid = code === "JELAJAH10" &amp;&amp; subtotal &gt;= 100000;
+const shipping = subtotal &gt;= 150000 ? 0 : 12000;
+const total = subtotal - discount + shipping;</code></pre>
+        <p><strong>Buat:</strong> ringkasan checkout sederhana. Kode promo memberi diskon jika cocok dan subtotal memenuhi syarat; ongkir bisa gratis setelah batas tertentu.</p>
+        <ul><li>Pisahkan fungsi menghitung diskon dan ongkir.</li><li>Uji kode salah, batas minimum, subtotal nol, dan ongkir gratis.</li><li>Jelaskan alasan promo tidak berlaku.</li></ul>
+        <p><strong>Berhasil jika:</strong> setiap cabang aturan dapat dicapai dan total akhir sesuai.</p>
+        <p><a class="lesson-action" href="hari-02/index.html">Coba contoh Hari 2</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-03">
+        <summary><span>Hari 3</span> Katalog dinamis — array, object, loop, DOM</summary>
+        <p><strong>Gabungkan:</strong> array of objects, indeks, perulangan, membuat elemen DOM, dan `textContent`.</p>
+        <p><strong>Buat:</strong> katalog kartu yang dibangun dari data produk JavaScript.</p>
+        <ul><li>Simpan nama, kategori, harga, dan stok pada object tiap produk.</li><li>Gunakan satu loop untuk membuat semua kartu.</li><li>Tampilkan badge stok berdasarkan kondisi.</li></ul>
+        <p><strong>Berhasil jika:</strong> menambah object baru otomatis menambah kartu tanpa menyalin markup.</p>
+        <p><a class="lesson-action" href="hari-03/index.html">Coba contoh Hari 3</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-04">
+        <summary><span>Hari 4</span> Navigasi mobile — event dan state UI</summary>
+        <p><strong>Gabungkan:</strong> selector DOM, event click, state buka/tutup, <code>classList</code>, <code>aria-expanded</code>.</p>
+        <p><strong>Buat:</strong> tombol menu yang membuka navigasi pada layar kecil dan menutup setelah tautan dipilih.</p>
+        <ul><li>Gunakan elemen <code>button</code> untuk aksi.</li><li>Samakan tampilan panel dengan nilai <code>aria-expanded</code>.</li><li>Uji tombol Tab, Enter/Space, dan Escape bila diterapkan.</li></ul>
+        <p><strong>Berhasil jika:</strong> menu bisa digunakan dengan mouse dan keyboard serta status terbukanya akurat.</p>
+        <p><a class="lesson-action" href="hari-04/index.html">Coba contoh Hari 4</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-05">
+        <summary><span>Hari 5</span> Tabs dan FAQ accordion — panel interaktif</summary>
+        <p><strong>Gabungkan:</strong> event, kondisi, pembaruan konten, atribut <code>aria-selected</code> dan <code>aria-expanded</code>.</p>
+        <p><strong>Buat:</strong> tabs spesifikasi/ulasan dan FAQ accordion pada satu halaman produk.</p>
+        <ul><li>Tabs menampilkan panel terpilih.</li><li>Accordion membuka/menutup jawaban.</li><li>State ARIA harus sama dengan panel yang terlihat.</li></ul>
+        <p><strong>Berhasil jika:</strong> pengguna dapat memilih tab dan membuka FAQ tanpa state visual yang keliru.</p>
+        <p><a class="lesson-action" href="hari-05/index.html">Coba contoh Hari 5</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-06">
+        <summary><span>Hari 6</span> Slider rekomendasi — array dan indeks</summary>
+        <p><strong>Gabungkan:</strong> array object, indeks aktif, fungsi render, event, dan batas indeks.</p>
+        <p><strong>Buat:</strong> carousel rekomendasi dengan tombol sebelumnya/berikutnya dan indikator posisi.</p>
+        <ul><li>Jaga indeks tetap berada pada item yang tersedia.</li><li>Perbarui gambar/teks dan indikator bersama-sama.</li><li>Uji item pertama, terakhir, dan kontrol keyboard.</li></ul>
+        <p><strong>Berhasil jika:</strong> isi slide dan indikator konsisten; kontrol jelas, tidak bergantung pada swipe saja.</p>
+        <p><a class="lesson-action" href="hari-06/index.html">Coba contoh Hari 6</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-07">
+        <summary><span>Hari 7</span> Modal produk — dialog dan keyboard</summary>
+        <p><strong>Gabungkan:</strong> event, data object, elemen <code>&lt;dialog&gt;</code>, <code>showModal()</code>, close, dan fokus.</p>
+        <p><strong>Buat:</strong> tombol detail pada tiap kartu membuka dialog dengan informasi produk yang sesuai.</p>
+        <ul><li>Tutup melalui tombol dan tombol Escape.</li><li>Setelah dialog tertutup, fokus kembali ke tombol pembuka.</li><li>Gunakan <code>textContent</code> untuk detail.</li></ul>
+        <p><strong>Berhasil jika:</strong> modal tidak menjebak pengguna dan kontennya cocok dengan produk yang dipilih.</p>
+        <p><a class="lesson-action" href="hari-07/index.html">Coba contoh Hari 7</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-08">
+        <summary><span>Hari 8</span> Form interaktif — validasi dan feedback</summary>
+        <p><strong>Gabungkan:</strong> form submit, <code>preventDefault()</code>, nilai input, validasi, error/success state.</p>
+        <p><strong>Buat:</strong> formulir minat kegiatan yang memvalidasi nama panggilan dan email latihan, lalu memberi pesan status.</p>
+        <ul><li>Setiap input mempunyai label.</li><li>Spasi saja dianggap kosong.</li><li>Tampilkan error dan fokuskan input yang perlu diperbaiki.</li></ul>
+        <p><strong>Berhasil jika:</strong> status berhasil hanya muncul setelah input valid. Form latihan tidak mengirim data ke server.</p>
+        <p><a class="lesson-action" href="hari-08/index.html">Coba contoh Hari 8</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-09">
+        <summary><span>Hari 9</span> Katalog dengan filter — pencarian dan sorting</summary>
+        <p><strong>Gabungkan:</strong> array object, <code>filter()</code>, pencarian teks, kategori, sorting dan empty state.</p>
+        <p><strong>Buat:</strong> katalog yang dapat dicari, disaring berdasarkan kategori, dan diurutkan berdasarkan harga.</p>
+        <ul><li>Gabungkan kata kunci dan kategori.</li><li>Urutkan salinan array agar data sumber tetap.</li><li>Tampilkan pesan bila tidak ada produk cocok.</li></ul>
+        <p><strong>Berhasil jika:</strong> filter bekerja bersamaan dan dapat direset.</p>
+        <p><a class="lesson-action" href="hari-09/index.html">Coba contoh Hari 9</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-10">
+        <summary><span>Hari 10</span> Keranjang dan wishlist — state dan reduce</summary>
+        <p><strong>Gabungkan:</strong> event, array object, tambah/hapus item, <code>find()</code>, dan <code>reduce()</code>.</p>
+        <p><strong>Buat:</strong> keranjang belanja dan wishlist kecil dengan jumlah item serta subtotal yang dihitung dari state.</p>
+        <ul><li>Tambahkan produk dan ubah jumlah.</li><li>Hapus item satu per satu.</li><li>Cegah jumlah atau total menjadi tidak masuk akal.</li></ul>
+        <p><strong>Berhasil jika:</strong> UI dan subtotal selalu sama dengan isi keranjang.</p>
+        <p><a class="lesson-action" href="hari-10/index.html">Coba contoh Hari 10</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-11">
+        <summary><span>Hari 11</span> Tema dan preferensi — localStorage</summary>
+        <p><strong>Gabungkan:</strong> `localStorage`, JSON, inisialisasi state, theme toggle, dan fallback penyimpanan.</p>
+        <p><strong>Buat:</strong> toggle tema terang/gelap yang mengingat pilihan dan keranjang contoh yang tetap ada setelah reload.</p>
+        <ul><li>Simpan hanya data latihan non-sensitif.</li><li>Uji reload dan pilihan belum pernah dibuat.</li><li>Jika penyimpanan gagal, tampilkan pesan yang jujur.</li></ul>
+        <p><strong>Berhasil jika:</strong> tampilan mengikuti preferensi tersimpan tanpa menyebutnya sinkron ke server.</p>
+        <p><a class="lesson-action" href="hari-11/index.html">Coba contoh Hari 11</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-12">
+        <summary><span>Hari 12</span> Muat katalog — fetch dan async</summary>
+        <p><strong>Gabungkan:</strong> <code>fetch()</code>, Promise, <code>async/await</code>, <code>try/catch</code>, status loading/error/empty.</p>
+        <p><strong>Buat:</strong> baca <code>products.json</code> lokal dan render katalog setelah request selesai.</p>
+        <ul><li>Periksa <code>response.ok</code> sebelum membaca JSON.</li><li>Tampilkan loading saat menunggu dan pesan error jika gagal.</li><li>Jalankan melalui Live Server.</li></ul>
+        <p><strong>Berhasil jika:</strong> status request terlihat dan data gagal tidak disamarkan sebagai daftar kosong.</p>
+        <p><a class="lesson-action" href="hari-12/index.html">Coba contoh Hari 12</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-13">
+        <summary><span>Hari 13</span> Filter URL dan pagination</summary>
+        <p><strong>Gabungkan:</strong> <code>URLSearchParams</code>, state URL, pemotongan hasil array, dan kontrol halaman.</p>
+        <p><strong>Buat:</strong> kata kunci/kategori masuk ke query URL dan daftar produk memiliki tombol halaman berikut/sebelumnya.</p>
+        <ul><li>Reload halaman dan pastikan filter dari URL dipulihkan.</li><li>Atur ulang nomor halaman bila filter berubah.</li><li>Nonaktifkan navigasi saat berada di batas.</li></ul>
+        <p><strong>Berhasil jika:</strong> URL dapat dibagikan dan tidak membawa pengguna ke halaman kosong yang tidak tersedia.</p>
+        <p><a class="lesson-action" href="hari-13/index.html">Coba contoh Hari 13</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-14">
+        <summary><span>Hari 14</span> Storefront terintegrasi — uji dan debugging</summary>
+        <p><strong>Gabungkan:</strong> navigasi mobile, carousel, modal, filter katalog, cart/tema, debugging dan aksesibilitas.</p>
+        <p><strong>Buat:</strong> storefront mini yang menyatukan beberapa komponen dari hari sebelumnya.</p>
+        <ul><li>Uji alur menu → cari/filter → detail → tambah keranjang.</li><li>Uji keyboard, layar kecil, data kosong, dan reload.</li><li>Catat error Console lalu perbaiki minimal satu masalah.</li></ul>
+        <p><strong>Berhasil jika:</strong> state antar-komponen konsisten dan seluruh alur utama dapat didemonstrasikan.</p>
+        <p><a class="lesson-action" href="hari-14/index.html">Coba contoh Hari 14</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-15">
+        <summary><span>Hari 15</span> Bangun capstone Klub Jelajah</summary>
+        <p><strong>Buat:</strong> website kegiatan klub dengan navigasi mobile, carousel kegiatan, dialog detail, form minat, dan satu interaksi pilihan.</p>
+        <ul><li>Rencanakan alur dan elemen HTML sebelum coding.</li><li>Gunakan komponen minimum yang sudah dipelajari.</li><li>Pastikan HTML/CSS dari Part 1 tetap membentuk struktur dan tampilan.</li></ul>
+        <p><strong>Berhasil jika:</strong> navigasi, satu komponen utama, dan form atau interaksi tambahan berjalan di ponsel.</p>
+        <p><a class="lesson-action" href="proyek-akhir/index.html">Buka contoh capstone</a></p>
+      </details>
+
+      <details class="lesson-note" id="hari-16">
+        <summary><span>Hari 16</span> Poles, uji, dan presentasikan</summary>
+        <p><strong>Lanjutkan:</strong> capstone Hari 15; jangan mulai proyek baru.</p>
+        <ul><li>Uji menu, carousel/modal, form, keyboard, error/empty state, dan layar kecil.</li><li>Perbaiki state yang tidak sinkron atau kontrol tanpa label yang jelas.</li><li>Presentasikan satu alur dan jelaskan satu fungsi, event, serta state.</li></ul>
+        <p><strong>Berhasil jika:</strong> siswa dapat mendemonstrasikan alur serta menjelaskan konsep JavaScript dan perilaku browser.</p>
+        <p><a class="lesson-action" href="proyek-akhir/index.html">Buka contoh capstone</a></p>
+      </details>
+
+      <p class="lesson-back"><a href="README.md">Panduan guru dan jadwal 90 menit lengkap</a> · <a href="../contoh-jawaban/README.md">Contoh jawaban</a></p>
+    </main>
+    <footer><p>JavaScript untuk web modern · Gunakan data latihan non-sensitif</p></footer>
+  </body>
+</html>

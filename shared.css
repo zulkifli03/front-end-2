@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light;
+  --ink: #192d35;
+  --muted: #5f7075;
+  --teal: #12685e;
+  --mint: #e5f2ec;
+  --paper: #f8f7f2;
+  --line: #dfe8e2;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.6; }
+.hero { padding: 64px max(24px, calc((100% - 1080px) / 2)); color: white; background: #173d43; }
+.eyebrow { margin: 0 0 8px; color: #b3ded1; font-size: .76rem; font-weight: 800; letter-spacing: .14em; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { max-width: 700px; margin-bottom: 16px; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.04; letter-spacing: -.06em; }
+h1 span { color: #9be0c7; }
+.intro { max-width: 660px; margin-bottom: 18px; color: #e0eeea; font-size: 1.15rem; }
+.note { display: inline-block; margin: 0; padding: 9px 14px; border: 1px solid #45666a; border-radius: 10px; color: #e0eeea; }
+.course { width: min(1080px, calc(100% - 40px)); margin: 50px auto; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+.section-heading h2 { margin: 0; font-size: 2rem; letter-spacing: -.04em; }
+.section-heading > p { margin: 0 0 5px; color: var(--muted); }
+.section-heading .eyebrow { color: var(--teal); }
+.lesson-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.lesson-card { display: flex; min-height: 218px; flex-direction: column; padding: 20px; border: 1px solid var(--line); border-radius: 17px; color: inherit; background: white; text-decoration: none; transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
+.lesson-card:hover { transform: translateY(-3px); border-color: #8abca9; box-shadow: 0 10px 24px #183c4312; }
+.lesson-card:focus-visible, a:focus-visible { outline: 3px solid #d68748; outline-offset: 3px; }
+.lesson-card span { color: var(--teal); font-size: .69rem; font-weight: 800; letter-spacing: .08em; }
+.lesson-card h3 { margin: 13px 0 6px; font-size: 1.2rem; line-height: 1.2; }
+.lesson-card p { margin-bottom: 15px; color: var(--muted); font-size: .9rem; }
+.lesson-card b { margin-top: auto; color: #34524d; font-size: .83rem; }
+.lesson-card--final { border-color: #b4d5c6; background: #f0f8f3; }
+.answer-link { margin: 28px 0 0; color: var(--muted); }
+.answer-link a { color: var(--teal); font-weight: 700; }
+footer { padding: 22px; color: #dbe9e4; background: #173d43; text-align: center; }
+footer p { margin: 0; }
+.course-nav { display: flex; justify-content: space-between; gap: 16px; padding: 14px max(20px, calc((100% - 1080px) / 2)); color: #dbe9e4; background: #173d43; font-size: .9rem; }
+.course-nav a { color: #b3ded1; }
+.lesson-notes { display: grid; width: min(900px, calc(100% - 40px)); gap: 12px; margin: 38px auto 54px; }
+.lesson-instructions, .lesson-note { padding: 21px 24px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+.lesson-instructions h2 { margin-bottom: 10px; }
+.lesson-instructions li, .lesson-note li { margin-block: 5px; }
+.lesson-instructions p { margin-bottom: 0; color: var(--muted); }
+.lesson-note summary { display: flex; align-items: baseline; gap: 12px; cursor: pointer; font-size: 1.08rem; font-weight: 750; }
+.lesson-note summary span { flex: 0 0 auto; color: var(--teal); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+.lesson-note[open] summary { margin-bottom: 16px; }
+.lesson-note p { margin-block: 9px; }
+.lesson-note ul { padding-left: 22px; }
+.lesson-action { display: inline-block; padding: 8px 12px; border-radius: 8px; color: white; background: var(--teal); font-weight: 700; text-decoration: none; }
+.lesson-back { margin: 12px 0 0; color: var(--muted); }
+.lesson-back a { color: var(--teal); }
+@media (max-width: 900px) { .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .hero { padding-block: 42px; }
+  .course { width: min(100% - 28px, 480px); margin-block: 34px; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .lesson-grid { grid-template-columns: 1fr; }
+  .lesson-card { min-height: 190px; }
+  .lesson-notes { width: min(100% - 28px, 560px); margin-block: 24px 36px; }
+  .lesson-instructions, .lesson-note { padding: 17px; }
+  .lesson-note summary { align-items: flex-start; flex-direction: column; gap: 3px; }
+}

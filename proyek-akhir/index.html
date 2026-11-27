@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Catat dan cari hasil pengamatan alam untuk latihan Klub Jelajah.">
+    <title>Jurnal Jelajah — Klub Jelajah</title>
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <nav class="course-nav"><a href="../index.html">← Peta proyek</a><span>JavaScript · Proyek akhir</span></nav>
+    <nav class="site-nav" aria-label="Navigasi Klub Jelajah">
+      <a class="site-brand" href="#atas">Klub Jelajah</a>
+      <button id="site-menu-toggle" class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Buka menu</button>
+      <div id="site-menu" class="site-menu">
+        <a href="#kegiatan">Kegiatan</a>
+        <a href="#jurnal">Jurnal</a>
+      </div>
+    </nav>
+    <header class="page-hero" id="atas">
+      <p class="eyebrow">KLUB JELAJAH · CATATAN LAPANGAN</p>
+      <h1>Jurnal <span>Jelajah</span></h1>
+      <p>Simpan hal menarik yang kamu temukan saat mengamati alam. Gunakan nama panggilan dan lokasi umum saja.</p>
+    </header>
+    <main>
+      <section id="kegiatan" class="activity-feature" aria-labelledby="activity-title">
+        <div><p class="section-label">KEGIATAN KLUB</p><h2 id="activity-title">Jelajah minggu ini</h2></div>
+        <div id="activity-slide" class="activity-slide" aria-live="polite"></div>
+        <div class="activity-controls">
+          <button id="activity-previous" type="button">← Sebelumnya</button>
+          <span id="activity-position"></span>
+          <button id="activity-next" type="button">Berikutnya →</button>
+        </div>
+        <button id="activity-detail" class="button button-primary" type="button">Lihat detail kegiatan</button>
+      </section>
+      <dialog id="activity-dialog" class="activity-dialog" aria-labelledby="activity-dialog-title">
+        <h2 id="activity-dialog-title"></h2>
+        <p id="activity-dialog-copy"></p>
+        <form method="dialog"><button class="button button-primary" type="submit">Tutup</button></form>
+      </dialog>
+      <div id="jurnal" class="app">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <p class="section-label">CATAT PENGAMATAN</p>
+        <h2 id="form-title">Temuan baru</h2>
+        <form id="entry-form">
+          <label for="entry-title">Apa yang kamu amati?</label>
+          <input id="entry-title" name="title" type="text" maxlength="60" placeholder="Contoh: Daun berbentuk hati" required>
+          <label for="entry-category">Kategori</label>
+          <select id="entry-category" name="category" required>
+            <option value="">Pilih kategori</option>
+            <option value="tanaman">Tanaman</option>
+            <option value="hewan">Hewan</option>
+            <option value="cuaca">Cuaca</option>
+            <option value="lainnya">Lainnya</option>
+          </select>
+          <label for="entry-location">Lokasi umum</label>
+          <input id="entry-location" name="location" type="text" maxlength="60" placeholder="Contoh: Taman sekolah" required>
+          <label for="entry-note">Catatan singkat</label>
+          <textarea id="entry-note" name="note" rows="3" maxlength="240" placeholder="Apa yang menarik dari temuan ini?"></textarea>
+          <button class="button button-primary" type="submit">Simpan catatan</button>
+        </form>
+        <p class="privacy-note">Latihan saja: data disimpan di browser ini, bukan dikirim ke guru atau server. Jangan masukkan informasi pribadi.</p>
+      </section>
+
+      <section class="journal" aria-labelledby="journal-title">
+        <div class="journal-heading">
+          <div><p class="section-label">JURNALMU</p><h2 id="journal-title">Catatan pengamatan</h2></div>
+          <p id="entry-count" class="entry-count">0 catatan</p>
+        </div>
+        <p id="storage-status" class="status" role="status" aria-live="polite"></p>
+        <div class="filters">
+          <div>
+            <label for="search">Cari catatan</label>
+            <input id="search" type="search" placeholder="Nama atau lokasi">
+          </div>
+          <div>
+            <label for="category-filter">Tampilkan kategori</label>
+            <select id="category-filter">
+              <option value="semua">Semua kategori</option>
+              <option value="tanaman">Tanaman</option>
+              <option value="hewan">Hewan</option>
+              <option value="cuaca">Cuaca</option>
+              <option value="lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+        <div id="entry-list" class="entry-list" aria-live="polite"></div>
+      </section>
+      </div>
+    </main>
+    <footer><p>Klub Jelajah · Belajar, mengamati, menjaga.</p></footer>
+  </body>
+</html>
